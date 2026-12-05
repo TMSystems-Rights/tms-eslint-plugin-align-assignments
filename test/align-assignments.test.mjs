@@ -14,7 +14,7 @@ import { Linter as Linter10 } from 'eslint10';
 import PLUGIN from '../index.cjs';
 
 /** CommonJS の require。ESM の import と同じプラグインが返るかを確かめるために使う */
-const REQUIRE = createRequire(import.meta.url);
+const REQUIRE         = createRequire(import.meta.url);
 /**
  * 確かめる ESLint のバージョンと、その Linter のクラス
  * ESLint 10 は devDependencies に別名 eslint10 で入れている
@@ -47,7 +47,7 @@ function VerifyAndFix(LinterConstructor, code, ruleOptions) {
 	// 検査に使う Linter。呼ぶたびに作り、ケースどうしで状態を持ち越さない
 	const LINTER = new LinterConstructor();
 	// 整列ルールの設定。オプションがあるときだけ配列で渡す
-	const RULE = ruleOptions ? ['error', ruleOptions] : 'error';
+	const RULE   = ruleOptions ? ['error', ruleOptions] : 'error';
 	// Linter へ渡す Flat Config。整列ルール以外は有効にしない
 	const CONFIG = {
 		// 入力のコードを ES2022 のモジュールとして読む
@@ -125,7 +125,7 @@ for (const { name: NAME, Linter: LINTER } of ESLINT_VERSIONS) {
 		// 既定値の = を持つ分割代入と、通常の宣言を修正した結果
 		const RESULT = VerifyAndFix(LINTER, ["const { short = 'fallback' } = source;", '// コメント', 'const longName = other;'].join('\n'));
 		// 修正後のコードの行。1 行目と 3 行目の最後の = の位置を比べる
-		const LINES = RESULT.output.split('\n');
+		const LINES  = RESULT.output.split('\n');
 
 		ASSERT.equal(LINES[0], "const { short = 'fallback' } = source;");
 		ASSERT.equal(LINES[0].lastIndexOf('='), LINES[2].lastIndexOf('='));
